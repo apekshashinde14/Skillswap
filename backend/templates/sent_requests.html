@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sent Requests - SkillSwap{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <header class="page-header">
+        <h1>My Sent Requests</h1>
+        <p>Track the status of your skill exchange requests.</p>
+    </header>
+
+    {% if requests %}
+
+    <section class="request-grid">
+
+        {% for request in requests %}
+
+        <article class="request-card">
+
+            <div class="request-card-top">
+                <div>
+                    <span class="request-owner">
+                        To: {{ request[1] }}
+                    </span>
+
+                    <h3>{{ request[2] }}</h3>
+                </div>
+
+                <span class="status-badge {{ request[4]|lower }}">
+                    {{ request[4] }}
+                </span>
+            </div>
+
+            <p class="request-message">{{ request[3] }}</p>
+
+            <span class="request-date">{{ request[5] }}</span>
+
+            {% if request[4] == 'Accepted' %}
+
+            <a href="{{ url_for('exchange_details', request_id=request[0]) }}"
+               class="exchange-details-button">
+                View Exchange Details →
+            </a>
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </section>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No Sent Requests Yet</h3>
+        <p>You haven't sent any skill exchange requests.</p>
+
+        <a href="/send_request" class="primary-link">
+            Send Your First Request
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

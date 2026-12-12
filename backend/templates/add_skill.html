@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Add Skill - SkillSwap{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="page-header">
+        <h1>Add a New Skill</h1>
+        <p>Share your knowledge or tell others what you want to learn.</p>
+    </header>
+    <div class="form-card">
+        <form action="/add_skill" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="skill_name">Skill Name</label>
+                <input id="skill_name" type="text" name="skill_name"
+                       placeholder="e.g. Python, Java, Web Development" required>
+            </div>
+            <div class="form-group">
+                <label for="skill_type">Skill Type</label>
+                <select id="skill_type" name="skill_type" required>
+                    <option value="">Select Skill Type</option>
+                    <option value="Can Teach">I Can Teach</option>
+                    <option value="Want to Learn">I Want to Learn</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="5"
+                          placeholder="Describe your skill or what you want to learn..." required></textarea>
+            </div>
+            <button type="submit">Add Skill</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

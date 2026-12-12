@@ -1,0 +1,159 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}My Profile - SkillSwap{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>My Profile</h1>
+        <p>View and manage your personal information.</p>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="form-card profile-card">
+
+        <div class="profile-avatar">
+            {{ student[1][0]|upper }}
+        </div>
+
+        <h2>{{ student[1] }}</h2>
+        <p>Student ID: {{ student[0] }}</p>
+
+        <hr>
+
+        <h3>Personal Information</h3>
+
+        <form action="{{ url_for('profile') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text"
+                       name="name"
+                       value="{{ student[1] }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       value="{{ student[2] }}"
+                       required>
+            </div>
+
+            <button type="submit">Update Profile</button>
+
+        </form>
+
+    </div>
+
+    <!-- Change Password -->
+    <div class="form-card profile-card">
+
+        <h3>Change Password</h3>
+        <p>Update your account password securely.</p>
+
+        <form action="{{ url_for('change_password') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password"
+                       name="current_password"
+                       placeholder="Enter current password"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password"
+                       name="new_password"
+                       placeholder="Enter new password"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password"
+                       name="confirm_password"
+                       placeholder="Confirm new password"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <button type="submit">Change Password</button>
+
+        </form>
+
+    </div>
+
+    <!-- Student Ratings and Reviews -->
+    <div class="form-card profile-card">
+
+        <h3>My Ratings and Reviews</h3>
+
+        <div class="rating-summary">
+
+            <h2>
+                {{ rating_summary[0] if rating_summary[0] else '0.0' }}
+                / 5 ⭐
+            </h2>
+
+            <p>
+                Based on {{ rating_summary[1] }} review(s)
+            </p>
+
+        </div>
+
+        <hr>
+
+        <h3>Student Feedback</h3>
+
+        {% if reviews %}
+
+            {% for review in reviews %}
+
+                <div class="review-item">
+
+                    <h4>{{ review[0] }}</h4>
+
+                    <p>
+                        <strong>Skill:</strong> {{ review[4] }}
+                    </p>
+
+                    <p>
+                        <strong>Rating:</strong>
+                        {{ '⭐' * review[1] }}
+                        ({{ review[1] }}/5)
+                    </p>
+
+                    <p>{{ review[2] }}</p>
+
+                    <small>{{ review[3] }}</small>
+
+                </div>
+
+                <hr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No reviews received yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

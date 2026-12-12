@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Available Skills - SkillSwap{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="page-header">
+        <h1>Available Skills</h1>
+        <p>Explore skills shared by students and discover opportunities to learn.</p>
+    </header>
+    {% if skills %}
+    <section class="skill-grid">
+        {% for skill in skills %}
+        <article class="skill-card">
+            <div class="card-meta">
+                <span class="skill-owner">{{ skill[1] }}</span>
+                <span class="skill-badge {% if skill[3] == 'Want to Learn' %}learn{% endif %}">{{ skill[3] }}</span>
+            </div>
+            <h3>{{ skill[2] }}</h3>
+            <p>{{ skill[4] }}</p>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <div class="empty-state">
+        <h3>No Skills Available</h3>
+        <p>There are currently no skills to display.</p>
+        <a href="/add_skill" class="primary-link">Add Your First Skill</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

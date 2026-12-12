@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Feedback - SkillSwap{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <header class="page-header">
+        <h1>My Feedback</h1>
+        <p>See what other students say about their learning experience with you.</p>
+    </header>
+
+    {% if feedback_list %}
+
+    <section class="request-grid">
+
+        {% for item in feedback_list %}
+
+        <article class="request-card">
+
+            <div class="request-card-top">
+                <div>
+                    <span class="request-owner">
+                        From: {{ item[0] }}
+                    </span>
+
+                    <h3>{{ item[1] }}</h3>
+                </div>
+
+                <span class="status-badge accepted">
+                    {{ item[2] }}/5
+                </span>
+            </div>
+
+            <div class="feedback-stars">
+                {% for star in range(item[2]) %}
+                    ⭐
+                {% endfor %}
+            </div>
+
+            <p class="request-message">
+                {{ item[3] or "No written comment provided." }}
+            </p>
+
+            <span class="request-date">
+                {{ item[4] }}
+            </span>
+
+        </article>
+
+        {% endfor %}
+
+    </section>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No Feedback Yet</h3>
+        <p>You haven't received any feedback from your exchange partners.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

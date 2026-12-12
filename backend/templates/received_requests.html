@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block title %}Received Requests - SkillSwap{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <header class="page-header">
+        <h1>Received Exchange Requests</h1>
+        <p>Manage skill exchange requests sent by other students.</p>
+    </header>
+
+    {% if requests %}
+
+    <section class="request-grid">
+
+        {% for request in requests %}
+
+        <article class="request-card">
+
+            <div class="request-card-top">
+                <div>
+                    <span class="request-owner">{{ request[1] }}</span>
+                    <h3>{{ request[2] }}</h3>
+                </div>
+
+                <span class="status-badge {{ request[4]|lower }}">
+                    {{ request[4] }}
+                </span>
+            </div>
+
+            <p class="request-message">{{ request[3] }}</p>
+
+            <span class="request-date">{{ request[5] }}</span>
+
+            {% if request[4] == 'Pending' %}
+
+            <div class="request-actions">
+
+                <form action="/update_request_status" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden"
+                           name="request_id"
+                           value="{{ request[0] }}">
+                    
+
+                    <button type="submit"
+                            name="status"
+                            value="Accepted"
+                            class="accept-button">
+                        Accept
+                    </button>
+                </form>
+
+                <form action="/update_request_status" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden"
+                           name="request_id"
+                           value="{{ request[0] }}">
+                    
+                    <button type="submit"
+                            name="status"
+                            value="Rejected"
+                            class="reject-button">
+                        Reject
+                    </button>
+                </form>
+
+            </div>
+
+            {% elif request[4] == 'Accepted' %}
+
+            <a href="{{ url_for('exchange_details', request_id=request[0]) }}"
+               class="exchange-details-button">
+                View Exchange Details →
+            </a>
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </section>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No Requests Yet</h3>
+        <p>You haven't received any skill exchange requests.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Delete Skill - SkillSwap{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="page-header">
+        <h1>Delete Your Skill</h1>
+        <p>Remove a skill that you no longer want to share.</p>
+    </header>
+    <div class="form-card">
+        <div class="delete-warning">
+            <strong>Warning!</strong>
+            <p>This action cannot be undone. Please check the Skill ID before deleting.</p>
+        </div>
+        <form action="/delete_skill" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="skill_id">Enter Skill ID</label>
+                <input id="skill_id" type="number" name="skill_id"
+                       placeholder="Enter the Skill ID" min="1" required>
+            </div>
+            <button type="submit" class="delete-button">Delete Skill</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

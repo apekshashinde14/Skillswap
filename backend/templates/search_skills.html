@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Search Skills - SkillSwap{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="page-header">
+        <h1>Discover Skills</h1>
+        <p>Search for skills and find students who can teach you.</p>
+    </header>
+
+    <section class="search-box">
+        <form action="/search_skills" method="GET">
+            <label for="skill_name">What skill are you looking for?</label>
+            <div class="search-input-group">
+                <input id="skill_name" type="text" name="skill_name"
+                       placeholder="e.g. Python, Java, Excel"
+                       value="{{ request.args.get('skill_name', '') }}" required>
+                <button type="submit">Search Skills</button>
+            </div>
+        </form>
+    </section>
+
+    {% if searched %}
+        {% if skills %}
+            <h2 class="section-heading">Search Results</h2>
+            <section class="skill-grid">
+                {% for skill in skills %}
+                <article class="skill-card">
+                    <div class="card-meta">
+                        <span class="skill-owner">{{ skill[1] }}</span>
+                        <span class="skill-badge {% if skill[3] == 'Want to Learn' %}learn{% endif %}">{{ skill[3] }}</span>
+                    </div>
+                    <h3>{{ skill[2] }}</h3>
+                    <p>{{ skill[4] }}</p>
+                </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <div class="empty-state">
+                <h3>No Matching Skills Found</h3>
+                <p>We couldn't find any skills matching "{{ request.args.get('skill_name', '') }}".</p>
+                <p>Try searching with another skill name.</p>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

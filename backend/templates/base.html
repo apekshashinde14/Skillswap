@@ -1,0 +1,67 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SkillSwap{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% if session.get('student_id') and request.path != '/' %}app-shell{% else %}public-shell{% endif %}">
+
+    {% if session.get('student_id') and request.path != '/' %}
+    <aside class="sidebar">
+        <h2 class="logo"><a href="{{ url_for('home') }}">SkillSwap</a></h2>
+        <nav class="nav-links">
+            <a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+            <a href="{{ url_for('dashboard') }}" class="{% if request.path == '/dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('profile') }}" class="{% if request.path == '/profile' %}active{% endif %}">Profile</a>
+            <a href="{{ url_for('add_skill_page') }}" class="{% if request.path == '/add_skill' %}active{% endif %}">Add Skill</a>
+            <a href="{{ url_for('view_skills') }}" class="{% if request.path == '/skills' %}active{% endif %}">View Skills</a>
+            <a href="{{ url_for('search_skills') }}" class="{% if request.path == '/search_skills' %}active{% endif %}">Search Skills</a>
+            <a href="{{ url_for('send_request') }}" class="{% if request.path == '/send_request' %}active{% endif %}">Send Request</a>
+            <a href="{{ url_for('received_requests') }}" class="{% if request.path == '/received_requests' %}active{% endif %}">Received Requests</a>
+            <a href="{{ url_for('sent_requests') }}" class="{% if request.path == '/sent_requests' %}active{% endif %}">Sent Requests</a>
+            <a href="{{ url_for('my_feedback') }}" class="{% if request.path == '/my_feedback' %}active{% endif %}">My Feedback</a>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Logout</button>
+            </form>
+        </nav>
+    </aside>
+    {% else %}
+    <header class="public-navbar">
+        <h2 class="logo"><a href="{{ url_for('home') }}">SkillSwap</a></h2>
+        <nav class="nav-links">
+            <a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+
+            {% if session.get('student_id') %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login_page') }}" class="{% if request.path == '/login' %}active{% endif %}">Login</a>
+                <a href="{{ url_for('registration_page') }}" class="{% if request.path == '/register' %}active{% endif %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+    {% endif %}
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+```

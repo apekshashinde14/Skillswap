@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Home - SkillSwap{% endblock %}
+{% block content %}
+<div class="home-container">
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Share Your Skills.<br>Learn Something New.</h1>
+            <p>SkillSwap is a student skill exchange platform where you can share your knowledge, discover new skills, and learn from fellow students.</p>
+            <div class="hero-buttons">
+                {% if session.get('student_id') %}
+                    <a href="/dashboard" class="hero-btn">Go to Dashboard</a>
+                {% else %}
+                    <a href="/register" class="hero-btn">Get Started</a>
+                    <a href="/login" class="hero-btn secondary-btn">Login</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="hero-circle teach-circle">I can<br>teach</div>
+            <div class="hero-circle learn-circle">I want<br>to learn</div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2>What You Can Do with SkillSwap</h2>
+        <div class="features-grid">
+            <article class="feature-card">
+                <h3>Share Your Skills</h3>
+                <p>Teach other students the skills you already know.</p>
+            </article>
+            <article class="feature-card">
+                <h3>Discover New Skills</h3>
+                <p>Explore skills offered by other students.</p>
+            </article>
+            <article class="feature-card">
+                <h3>Exchange Knowledge</h3>
+                <p>Connect with students and learn through skill exchange.</p>
+            </article>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SkillSwap{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <section class="dashboard-welcome">
+        <div>
+            <p class="welcome-label">STUDENT DASHBOARD</p>
+            <h1>Welcome back, {{ session['student_name'] }}!</h1>
+            <p>Share your knowledge. Discover new skills. Grow together.</p>
+        </div>
+        <a href="/add_skill" class="welcome-button">+ Add New Skill</a>
+    </section>
+
+    <section class="dashboard-profile">
+        <div class="profile-icon">{{ student[1][0]|upper }}</div>
+        <div class="profile-info">
+            <h2>{{ student[1] }}</h2>
+            <p>{{ student[2] }}</p>
+            <span>Student ID: {{ student[0] }}</span>
+        </div>
+        <a href="/skills" class="profile-link">View My Skills →</a>
+    </section>
+
+    <h2 class="dashboard-heading">Your Activity</h2>
+    <section class="dashboard-stats">
+        <article class="stat-card">
+            <div class="stat-icon">📚</div><p>My Skills</p>
+            <h2>{{ total_skills }}</h2><span>Skills added</span>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">📤</div><p>Sent Requests</p>
+            <h2>{{ sent_requests }}</h2><span>Requests sent</span>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">📥</div><p>Received Requests</p>
+            <h2>{{ received_requests }}</h2><span>Requests received</span>
+        </article>
+    </section>
+
+    <h2 class="dashboard-heading">Skill Management</h2>
+    <section class="dashboard-modules">
+        <article class="module-card"><div class="module-icon">＋</div><h3>Add a Skill</h3><p>Share something you can teach or want to learn.</p><a href="/add_skill">Add Skill →</a></article>
+        <article class="module-card"><div class="module-icon">▣</div><h3>View Skills</h3><p>Explore the skills shared by students.</p><a href="/skills">Explore Skills →</a></article>
+        <article class="module-card"><div class="module-icon">⌕</div><h3>Search Skills</h3><p>Find a skill that you are interested in learning.</p><a href="/search_skills">Search Now →</a></article>
+        <article class="module-card"><div class="module-icon">✎</div><h3>Update Skill</h3><p>Change the details of your existing skills.</p><a href="/update_skill">Update Skill →</a></article>
+        <article class="module-card"><div class="module-icon">⌫</div><h3>Delete Skill</h3><p>Remove a skill you no longer want to share.</p><a href="/delete_skill">Delete Skill →</a></article>
+    </section>
+
+    <h2 class="dashboard-heading">Skill Exchange</h2>
+    <section class="dashboard-modules">
+        <article class="module-card"><div class="module-icon">⇄</div><h3>Send Request</h3><p>Connect with another student to learn a skill.</p><a href="/send_request">Send Request →</a></article>
+        <article class="module-card"><div class="module-icon">✉</div><h3>Received Requests</h3><p>Check and respond to requests from students.</p><a href="/received_requests">View Requests →</a></article>
+        <article class="module-card"><div class="module-icon">▤</div><h3>Sent Requests</h3><p>Track the status of your skill exchange requests.</p><a href="/sent_requests">Track Requests →</a></article>
+    </section>
+</div>
+{% endblock %}

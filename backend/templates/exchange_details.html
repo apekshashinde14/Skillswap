@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}Exchange Details - SkillSwap{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h2>Your Skill Exchange</h2>
+        <p>Connect with your exchange partner and plan your learning session.</p>
+    </div>
+
+    <div class="form-card">
+
+        <h3>Exchange Information</h3>
+
+        <p><strong>Skill:</strong> {{ exchange[7] }}</p>
+        <p><strong>Request Message:</strong> {{ exchange[8] }}</p>
+
+        <hr>
+
+        <h3>Students Involved</h3>
+
+        <div class="exchange-student">
+            <h4>{{ exchange[3] }}</h4>
+            <p>Sender</p>
+            <p>Email: <a href="mailto:{{ exchange[4] }}">{{ exchange[4] }}</a></p>
+        </div>
+
+        <div class="exchange-student">
+            <h4>{{ exchange[5] }}</h4>
+            <p>Receiver</p>
+            <p>Email: <a href="mailto:{{ exchange[6] }}">{{ exchange[6] }}</a></p>
+        </div>
+
+        <hr>
+
+        <h3>Plan Your Learning Session</h3>
+
+        <form method="POST"
+              action="{{ url_for('exchange_details', request_id=exchange[0]) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
+                <label>Learning Method</label>
+                <select name="learning_method" required>
+                    <option value="">Select Learning Method</option>
+                    <option value="Online" {% if exchange[9] == 'Online' %}selected{% endif %}>Online</option>
+                    <option value="Offline" {% if exchange[9] == 'Offline' %}selected{% endif %}>Offline</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Session Date</label>
+                <input type="date" name="session_date"
+                       value="{{ exchange[10] if exchange[10] else '' }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Session Time</label>
+                <input type="time" name="session_time"
+                       value="{{ exchange[11] if exchange[11] else '' }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Meeting Link or Location</label>
+                <textarea name="meeting_details"
+                          placeholder="Enter Google Meet link or offline meeting location">{{ exchange[12] if exchange[12] else '' }}</textarea>
+            </div>
+
+            <button type="submit">Save Session Details</button>
+
+        </form>
+
+        <hr>
+
+        <h3>Exchange Progress</h3>
+
+        <p>
+            Current Status:
+            <strong>{{ exchange[14] or 'Scheduled' }}</strong>
+        </p>
+
+        <form action="{{ url_for('update_exchange_progress', request_id=exchange[0]) }}"
+              method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label>Update Exchange Status</label>
+
+                <select name="exchange_status" required>
+                    <option value="Scheduled"
+                        {% if exchange[14] == 'Scheduled' %}selected{% endif %}>
+                        Scheduled
+                    </option>
+
+                    <option value="In Progress"
+                        {% if exchange[14] == 'In Progress' %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="Completed"
+                        {% if exchange[14] == 'Completed' %}selected{% endif %}>
+                        Completed
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit">Update Progress</button>
+
+        </form>
+
+        <hr>
+
+        <h3>Rate Your Exchange Partner</h3>
+
+        {% if exchange[14] == 'Completed' %}
+
+            <p>Share your learning experience with your exchange partner.</p>
+
+            <form action="{{ url_for('submit_feedback', request_id=exchange[0]) }}"
+                  method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="form-group">
+                    <label>Your Rating</label>
+
+                    <select name="rating" required>
+                        <option value="">Select Rating</option>
+                        <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                        <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                        <option value="3">⭐⭐⭐ - Good</option>
+                        <option value="2">⭐⭐ - Average</option>
+                        <option value="1">⭐ - Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Feedback</label>
+
+                    <textarea name="feedback"
+                              placeholder="Share your learning experience..."
+                              required></textarea>
+                </div>
+
+                <button type="submit">Submit Feedback</button>
+
+            </form>
+
+        {% else %}
+
+            <p>Feedback will be available after completing the exchange.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

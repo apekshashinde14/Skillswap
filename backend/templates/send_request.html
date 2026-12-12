@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Send Exchange Request - SkillSwap{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="page-header">
+        <h1>Send Skill Exchange Request</h1>
+        <p>Connect with another student and start exchanging knowledge.</p>
+    </header>
+    <div class="form-card">
+        <form action="/send_request" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="skill_id">Select a Skill</label>
+                <select id="skill_id" name="skill_id" required>
+                    <option value="">-- Select a Skill --</option>
+                    {% for skill in skills %}
+                    <option value="{{ skill[0] }}">{{ skill[1] }} - Offered by {{ skill[2] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" rows="5"
+                          placeholder="Introduce yourself and explain why you are interested in this skill exchange..." required></textarea>
+            </div>
+            <button type="submit">Send Exchange Request</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
